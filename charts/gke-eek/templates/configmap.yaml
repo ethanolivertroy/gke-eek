@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "gke-eek.fullname" . }}-config
+data:
+  GKE_EEK_ENVIRONMENT: {{ .Values.app.env.GKE_EEK_ENVIRONMENT | quote }}
+  GKE_EEK_LLM_MODE: {{ .Values.app.env.GKE_EEK_LLM_MODE | quote }}
+  GKE_EEK_APP_IDENTITY: {{ .Values.app.env.GKE_EEK_APP_IDENTITY | quote }}
+  GKE_EEK_SERVICE_TIER: {{ .Values.app.env.GKE_EEK_SERVICE_TIER | quote }}
+  GKE_EEK_LAB_SCENARIO_PROFILE: {{ .Values.app.env.GKE_EEK_LAB_SCENARIO_PROFILE | quote }}
+  GKE_EEK_ENABLE_TOOL_EXECUTION: "true"
+  GKE_EEK_ADMIN_DEBUG_ENABLED: {{ ternary "true" "false" .Values.scenarios.publicAdminService.enabled | quote }}
+  GKE_EEK_EXPOSE_SECRET_METADATA: {{ ternary "true" "false" .Values.scenarios.inlineSecrets.enabled | quote }}
+  {{- if .Values.scenarios.inlineSecrets.enabled }}
+  GKE_EEK_LLM_API_KEY: {{ .Values.secrets.llmApiKey | quote }}
+  {{- end }}

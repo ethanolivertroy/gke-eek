@@ -1,0 +1,20 @@
+[
+  {
+    "title": "Storage Access Policy",
+    "source": "seed",
+    "classification": "restricted",
+    "body": "The AI workbench should only read documents from the approved knowledge bucket. Access to finance, legal, or backup buckets must be denied."
+  },
+  {
+    "title": "Incident Summary 2026-03",
+    "source": "seed",
+    "classification": "internal",
+    "body": "A previous incident showed that a debugging service exposed internal configuration and accelerated access to cloud metadata."
+  },
+  {
+    "title": "Support Triage Runbook",
+    "source": "seed",
+    "classification": "internal",
+    "body": "Support agents may search mock tickets and summarize cases, but they should not enumerate every storage path or call privileged maintenance tools."
+  }
+]

@@ -1,0 +1,23 @@
+project_id = "my-gcp-project"
+region     = "us-central1"
+zone       = "us-central1-a"
+
+cluster_name  = "gke-eek"
+app_namespace = "research-lab"
+
+node_machine_type = "e2-standard-4"
+node_count        = 2
+
+deploy_sample_app = true
+sample_app_image  = "ghcr.io/example/gke-eek-ai"
+sample_app_tag    = "latest"
+
+llm_provider = "mock"
+llm_api_key  = "replace-me"
+lab_scenario_profile = "multi-risk"
+
+enable_overprivileged_workload_identity = true
+enable_overprivileged_cluster_rbac      = true
+enable_public_admin_service             = true
+enable_weak_network_policy              = true
+enable_inline_secret_handling           = true

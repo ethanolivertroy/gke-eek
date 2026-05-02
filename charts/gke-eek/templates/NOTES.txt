@@ -1,0 +1,8 @@
+GKE EEK chart deployed.
+
+Scenario toggles:
+- overprivileged workload identity: {{ .Values.scenarios.overprivilegedWorkloadIdentity.enabled }}
+- public admin service: {{ .Values.scenarios.publicAdminService.enabled }}
+- weak network policy: {{ .Values.scenarios.weakNetworkPolicy.enabled }}
+- inline secrets: {{ .Values.scenarios.inlineSecrets.enabled }}
+- overprivileged cluster RBAC: {{ .Values.scenarios.overprivilegedClusterRbac.enabled }}

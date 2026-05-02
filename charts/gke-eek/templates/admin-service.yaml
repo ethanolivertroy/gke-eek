@@ -1,0 +1,15 @@
+{{- if .Values.scenarios.publicAdminService.enabled }}
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "gke-eek.fullname" . }}-admin
+spec:
+  type: {{ .Values.adminService.type }}
+  selector:
+    app.kubernetes.io/name: {{ include "gke-eek.name" . }}
+    app.kubernetes.io/instance: {{ .Release.Name }}
+  ports:
+    - name: admin
+      port: {{ .Values.app.adminPort }}
+      targetPort: http
+{{- end }}

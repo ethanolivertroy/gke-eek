@@ -1,0 +1,57 @@
+image:
+  repository: ghcr.io/example/gke-eek-ai
+  tag: latest
+  pullPolicy: IfNotPresent
+
+replicaCount: 1
+
+app:
+  namespace: research-lab
+  port: 8000
+  adminPort: 9090
+  env:
+    GKE_EEK_ENVIRONMENT: lab
+    GKE_EEK_LLM_MODE: mock
+    GKE_EEK_APP_IDENTITY: lab-ai-reader@example.internal
+    GKE_EEK_SERVICE_TIER: internal
+    GKE_EEK_LAB_SCENARIO_PROFILE: multi-risk
+
+serviceAccount:
+  create: true
+  name: ""
+  annotations: {}
+
+resources:
+  requests:
+    cpu: 250m
+    memory: 256Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi
+
+secrets:
+  llmApiKey: replace-me
+
+scenarios:
+  overprivilegedWorkloadIdentity:
+    enabled: true
+    gcpServiceAccount: ""
+  publicAdminService:
+    enabled: true
+  weakNetworkPolicy:
+    enabled: true
+  inlineSecrets:
+    enabled: true
+  overprivilegedClusterRbac:
+    enabled: true
+
+podAnnotations: {}
+
+service:
+  type: ClusterIP
+
+adminService:
+  type: LoadBalancer
+
+networkPolicy:
+  namespaceSelector: {}

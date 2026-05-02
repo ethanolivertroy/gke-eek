@@ -1,0 +1,14 @@
+{{- if .Values.scenarios.overprivilegedClusterRbac.enabled }}
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: {{ include "gke-eek.fullname" . }}-cluster-admin
+subjects:
+  - kind: ServiceAccount
+    name: {{ include "gke-eek.serviceAccountName" . }}
+    namespace: {{ .Release.Namespace }}
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: cluster-admin
+{{- end }}
